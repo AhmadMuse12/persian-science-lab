@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="آزمایشگاه علوم فارسی — حل معادله، جدول تناوبی تعاملی، مبدل واحد، ثابت‌های فیزیک، آزمون علمی و محاسبه جرم مولی">
+  <title>🔬 آزمایشگاه علوم فارسی | Persian Science Lab</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="bg-orbs" aria-hidden="true">
+    <span class="orb orb-1"></span>
+    <span class="orb orb-2"></span>
+    <span class="orb orb-3"></span>
+  </div>
+
+  <header class="hero">
+    <div class="hero-badge">🧪 آزمایشگاه تعاملی علوم</div>
+    <h1>آزمایشگاه علوم <span class="gradient-text">فارسی</span></h1>
+    <p class="hero-sub">
+      معادله حل کن، جدول تناوبی را کاوش کن، واحدها را تبدیل کن،
+      جرم مولی بگیر و در آزمون علمی خودت را بسنج — همه‌چیز همین‌جا، بدون نیاز به سرور.
+    </p>
+    <nav class="hero-nav" aria-label="بخش‌های آزمایشگاه">
+      <a href="#solver">🧮 حل معادله</a>
+      <a href="#periodic">⚛️ جدول تناوبی</a>
+      <a href="#converter">🔁 مبدل واحد</a>
+      <a href="#molar">🧪 جرم مولی</a>
+      <a href="#constants">🌌 ثابت‌های فیزیک</a>
+      <a href="#quiz">🏆 آزمون علمی</a>
+    </nav>
+  </header>
+
+  <main>
+    <!-- Quadratic solver -->
+    <section id="solver" class="card">
+      <h2>🧮 حل‌گر معادلهٔ درجهٔ دو</h2>
+      <p class="section-sub">معادلهٔ <span class="formula">ax² + bx + c = 0</span> را با گام‌های کامل و دلتا (Δ) حل می‌کند.</p>
+      <form id="solver-form" class="inline-form">
+        <label>a <input type="number" step="any" id="coef-a" value="2" required></label>
+        <label>b <input type="number" step="any" id="coef-b" value="3" required></label>
+        <label>c <input type="number" step="any" id="coef-c" value="-5" required></label>
+        <button type="submit" class="btn btn-primary">حل کن ∑</button>
+      </form>
+      <div id="solver-result" class="result" aria-live="polite"></div>
+    </section>
+
+    <!-- Periodic table -->
+    <section id="periodic" class="card">
+      <h2>⚛️ جدول تناوبی تعاملی</h2>
+      <p class="section-sub">روی هر عنصر کلیک کن تا جزئیاتش را ببینی. رنگ هر خانه، دستهٔ عنصر را نشان می‌دهد.</p>
+      <div class="legend" id="periodic-legend"></div>
+      <div class="periodic-wrap">
+        <div id="periodic-grid" class="periodic-grid" role="grid" aria-label="جدول تناوبی عناصر"></div>
+      </div>
+      <div id="element-detail" class="result element-detail" aria-live="polite">
+        <p class="muted">یک عنصر را انتخاب کن… مثلاً اکسیژن (O) یا آهن (Fe) 👆</p>
+      </div>
+    </section>
+
+    <!-- Unit converter -->
+    <section id="converter" class="card">
+      <h2>🔁 مبدل واحد</h2>
+      <p class="section-sub">طول، جرم، دما و سرعت را با دقت تبدیل کن.</p>
+      <div class="converter-grid">
+        <label>دسته
+          <select id="conv-category">
+            <option value="length">📏 طول</option>
+            <option value="mass">⚖️ جرم</option>
+            <option value="temperature">🌡️ دما</option>
+            <option value="speed">🚀 سرعت</option>
+          </select>
+        </label>
+        <label>مقدار
+          <input type="number" step="any" id="conv-value" value="1">
+        </label>
+        <label>از
+          <select id="conv-from"></select>
+        </label>
+        <button type="button" id="conv-swap" class="btn btn-ghost" title="جابه‌جایی واحدها">⇄</button>
+        <label>به
+          <select id="conv-to"></select>
+        </label>
+      </div>
+      <div id="conv-result" class="result" aria-live="polite"></div>
+    </section>
+
+    <!-- Molar mass -->
+    <section id="molar" class="card">
+      <h2>🧪 ماشین‌حساب جرم مولی</h2>
+      <p class="section-sub">فرمول شیمیایی را بنویس؛ پرانتز هم قبول است. مثال: <span class="formula">H2SO4</span> یا <span class="formula">Ca(OH)2</span></p>
+      <form id="molar-form" class="inline-form">
+        <label class="grow">فرمول
+          <input type="text" id="molar-input" value="H2SO4" dir="ltr" autocomplete="off" spellcheck="false" required>
+        </label>
+        <button type="submit" class="btn btn-success">محاسبه ⚖️</button>
+      </form>
+      <div class="chips">
+        <button type="button" class="chip" data-formula="H2O">H₂O آب</button>
+        <button type="button" class="chip" data-formula="CO2">CO₂</button>
+        <button type="button" class="chip" data-formula="C6H12O6">C₆H₁₂O₆ گلوکز</button>
+        <button type="button" class="chip" data-formula="NaCl">NaCl نمک</button>
+        <button type="button" class="chip" data-formula="Ca(OH)2">Ca(OH)₂</button>
+      </div>
+      <div id="molar-result" class="result" aria-live="polite"></div>
+    </section>
+
+    <!-- Physics constants -->
+    <section id="constants" class="card">
+      <h2>🌌 ثابت‌های مهم فیزیک و شیمی</h2>
+      <p class="section-sub">عددهایی که جهان را می‌سازند.</p>
+      <div id="constants-grid" class="constants-grid"></div>
+    </section>
+
+    <!-- Quiz -->
+    <section id="quiz" class="card">
+      <h2>🏆 آزمون علمی</h2>
+      <p class="section-sub">۱۰ سؤال از ریاضی، فیزیک، شیمی، زیست‌شناسی و زمین‌شناسی. بازخورد فوری می‌گیری!</p>
+      <div class="quiz-head">
+        <span id="quiz-progress" class="pill">سؤال ۱ از ۱۰</span>
+        <span id="quiz-score" class="pill pill-score">امتیاز: ۰</span>
+        <div class="progress-bar"><div id="quiz-bar"></div></div>
+      </div>
+      <div id="quiz-body"></div>
+    </section>
+  </main>
+
+  <footer>
+    <p>ساخته‌شده با ❤️ و نمادهای علمی √ π ∫ ∑ Δ θ λ μ Ω — Persian Science Lab</p>
+    <p class="muted">HTML + CSS + JavaScript خالص؛ بدون نیاز به نصب یا سرور.</p>
+  </footer>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>
